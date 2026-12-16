@@ -1,0 +1,7 @@
+{
+    "scope": "x_2352902_palscan",
+    "scopeId": "125a617f5f844206bb3200c36c8acf31",
+    "name": "Palomar Scanner Simple",
+    "tsconfigPath": "./src/server/tsconfig.json",
+    "packageSourceCodeOnInstance": true
+}

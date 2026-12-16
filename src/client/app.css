@@ -1,0 +1,109 @@
+/* Palomar Scanner Simple — page-specific styles.
+ * Tokens, layout (.dashboard__*), tables, badges and footer come from
+ * palomar-theme.css, copied verbatim from palomar-dvi/frontend/src/app.css.
+ * Buttons and inputs below mirror palomar-dvi's SetupWizard.css. */
+
+/* ----- Buttons (from SetupWizard.css) ----- */
+.wizard__btn {
+  padding: 10px 22px;
+  border-radius: var(--snx-radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: var(--snx-font-display);
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s, background 0.15s;
+}
+.wizard__btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.wizard__btn:focus-visible {
+  outline: var(--snx-focus-ring-width) solid var(--snx-focus-ring-color);
+  outline-offset: var(--snx-focus-ring-offset);
+}
+.wizard__btn--primary { background: var(--snx-color-accent-hover); color: #fff; }
+.wizard__btn--primary:hover:not(:disabled) { background: var(--snx-color-accent-pressed); }
+.wizard__btn--ghost {
+  background: transparent;
+  color: var(--snx-color-text-secondary);
+  border: 1.5px solid var(--snx-color-surface-strong);
+}
+.wizard__btn--ghost:hover:not(:disabled) { background: var(--snx-color-bg-tertiary); }
+
+/* ----- Form fields (from SetupWizard.css) ----- */
+.wizard__field { display: flex; flex-direction: column; gap: 6px; }
+.wizard__label { font-size: 0.85rem; font-weight: 600; color: var(--snx-color-text-primary); }
+.wizard__required { color: var(--snx-color-accent-hover); }
+.wizard__input {
+  padding: 10px 14px;
+  border: 1.5px solid var(--snx-color-surface-strong);
+  border-radius: var(--snx-radius-md);
+  font-size: 0.9rem;
+  font-family: var(--snx-font-body);
+  color: var(--snx-color-text-primary);
+  background: var(--snx-color-bg-primary);
+  transition: border-color 0.15s;
+  width: 100%;
+}
+.wizard__input:focus {
+  outline: 2px solid var(--snx-color-accent);
+  outline-offset: 1px;
+  border-color: var(--snx-color-accent);
+}
+.wizard__input[aria-invalid='true'] { border-color: var(--snx-color-accent-hover); }
+
+/* ----- Scan form ----- */
+.scan-form { max-height: none; }
+.scan-form__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--snx-space-md);
+  flex-wrap: wrap;
+}
+.scan-form__field--url { flex: 3 1 280px; }
+.scan-form__field--kw { flex: 2 1 200px; }
+/* Line the button up with the inputs, not the labels above them. */
+.scan-form__submit { margin-top: calc(0.85rem * 1.6 + 6px); min-width: 130px; }
+.scan-form__error { font-size: 0.8rem; color: var(--snx-color-accent-hover); }
+
+/* ----- Results ----- */
+.scan-checks { max-height: none; }
+.scan-checks .dashboard__section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--snx-space-md);
+  flex-wrap: wrap;
+}
+.scan-checks__summary {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--snx-color-text-muted);
+  font-family: var(--snx-font-body);
+}
+.scan-status--pass { background-color: var(--snx-color-success-light); color: var(--snx-color-success); }
+.scan-status--warn { background-color: var(--snx-color-warning-light); color: #a85a06; }
+.scan-status--fail { background-color: var(--snx-color-error-light); color: var(--snx-color-accent-hover); }
+
+/* ----- History ----- */
+.scan-history { max-height: 640px; }
+.scan-history__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--snx-space-md);
+}
+.scan-history__head .dashboard__section-title { margin-bottom: 0; }
+.scan-history__url {
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scan-tab__count {
+  margin-left: 0.5rem;
+  padding: 0 0.45rem;
+  border-radius: var(--snx-radius-pill);
+  background: var(--snx-color-accent-light);
+  color: var(--snx-color-accent-hover);
+  font-size: 0.75rem;
+}
